@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from const import PATH_FILE
+from const import USER_ID
 
 class PrepareData:
     def __init__(self):
@@ -16,7 +16,7 @@ class PrepareData:
 
         for chat in data["chats"]["list"]:
             for message in chat["messages"]:
-                if message.get("from_id") != "user1217005298":
+                if message.get("from_id") != {USER_ID}:
                     continue
                 text = message.get("text", "")
 

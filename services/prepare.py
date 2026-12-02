@@ -1,10 +1,6 @@
-import json
-from pathlib import Path
-
-from const import USER_ID
-
 class PrepareData:
-    def __init__(self):
+    def __init__(self, author_id: str | None = None):
+        self.author_id = author_id
         self.__data: list[dict[str, str]] = []
 
     @property
@@ -16,13 +12,15 @@ class PrepareData:
 
         for chat in data["chats"]["list"]:
             for message in chat["messages"]:
-                if message.get("from_id") != {USER_ID}:
+                if self.author_id is not None and message.get("from_id") != self.author_id:
                     continue
                 text = message.get("text", "")
 
+                if isinstance(text, list):
+                    fragments = (part.get("text", "") if isinstance(part, dict) else part for part in text)
+                    text = "".join(fragment for fragment in fragments if isinstance(fragment, str))
                 if not isinstance(text, str):
                     continue
-
 
                 if not text.strip():
                     continue

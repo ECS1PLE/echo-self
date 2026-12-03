@@ -6,6 +6,7 @@ from dataclasses import asdict
 from itertools import islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import perf_counter
 
 import torch
 from torch import nn
@@ -77,6 +78,8 @@ def run_epoch(
             targets = batch[:, 1:].to(device)
             token_count = (batch[:, 1:] != PAD).sum().item()
             logits = model(inputs)
+            if logits.dtype == torch.bfloat16:
+                logits = logits.float()
             loss = criterion(logits.flatten(0, 1), targets.reshape(-1))
             if training:
                 optimizer.zero_grad(set_to_none=True)
@@ -114,34 +117,50 @@ def save_checkpoint(
         temporary_path.unlink(missing_ok=True)
 
 
+def perplexity(loss: float) -> float:
+    try:
+        return math.exp(loss)
+    except OverflowError:
+        return math.inf
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Обучение посимвольной модели на сообщениях.")
     parser.add_argument("--data", type=Path, default=Path("data/dataset.json"))
     parser.add_argument("--checkpoint", type=Path, default=Path("checkpoints/best.pt"))
+    parser.add_argument(
+        "--metrics", type=Path, help="Путь к журналу .txt (по умолчанию рядом с чекпоинтом)."
+    )
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--context", type=int, default=128)
-    parser.add_argument("--width", type=int, default=128)
     parser.add_argument("--heads", type=int, default=4)
-    parser.add_argument("--layers", type=int, default=3)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--val-fraction", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-batches", type=int, help="Лимит батчей на каждую выборку за эпоху.")
     args = parser.parse_args()
 
-    if min(args.epochs, args.batch_size, args.context, args.width, args.heads, args.layers) < 1:
-        parser.error("Число эпох, размер батча, контекст, ширина, головы и слои должны быть положительными.")
-    if args.width % args.heads:
-        parser.error("--width должна делиться на --heads.")
+    if min(args.epochs, args.batch_size, args.context, args.heads) < 1:
+        parser.error("Число эпох, размер батча, контекст и число голов должны быть положительными.")
     if not math.isfinite(args.lr) or args.lr <= 0 or not 0 < args.val_fraction < 1:
         parser.error("--lr должен быть положительным, --val-fraction должна быть между 0 и 1.")
     if args.max_batches is not None and args.max_batches < 1:
         parser.error("--max-batches должен быть положительным.")
-    if args.checkpoint.resolve() == args.data.resolve():
+    checkpoint_path = args.checkpoint.resolve()
+    data_path = args.data.resolve()
+    if checkpoint_path == data_path:
         parser.error("--checkpoint и --data должны указывать на разные файлы.")
+    metrics_path = args.metrics or args.checkpoint.parent / f"{args.checkpoint.stem}.metrics.txt"
     try:
+        resolved_metrics_path = metrics_path.resolve()
+        if any(
+            resolved_metrics_path == path
+            or (resolved_metrics_path.exists() and path.exists() and resolved_metrics_path.samefile(path))
+            for path in (data_path, checkpoint_path)
+        ):
+            parser.error("--metrics должен указывать на отдельный файл.")
         device = resolve_device(args.device)
         messages = load_messages(args.data)
     except (OSError, ValueError) as error:
@@ -153,6 +172,15 @@ def main() -> None:
     val_messages, train_messages = messages[:val_count], messages[val_count:]
     alphabet = "".join(sorted({char for message in train_messages for char in message}))
     tokenizer = CharacterTokenizer(alphabet)
+    config = ModelConfig(vocab_size=tokenizer.vocab_size, context=args.context, heads=args.heads)
+    if min(config.width, config.layers) < 1:
+        parser.error("MODEL_EMBEDDING_WIDTH и MODEL_LAYERS в const.py должны быть положительными.")
+    if config.width % config.heads:
+        parser.error("MODEL_EMBEDDING_WIDTH в const.py должна делиться на --heads.")
+    try:
+        model = CharacterTransformer(config).to(device)
+    except ValueError as error:
+        parser.error(str(error))
     train_loader = DataLoader(
         MessageWindows(train_messages, tokenizer, args.context),
         batch_size=args.batch_size, shuffle=True, collate_fn=collate_windows,
@@ -161,28 +189,45 @@ def main() -> None:
         MessageWindows(val_messages, tokenizer, args.context),
         batch_size=args.batch_size, collate_fn=collate_windows,
     )
-    config = ModelConfig(tokenizer.vocab_size, args.context, args.width, args.heads, args.layers)
-    model = CharacterTransformer(config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    try:
+        metrics_path.parent.mkdir(parents=True, exist_ok=True)
+        metrics_file = metrics_path.open("w", encoding="utf-8")
+    except OSError as error:
+        parser.error(str(error))
+
     print(
         f"{device} | train {len(train_messages):,} | val {len(val_messages):,} | "
         f"алфавит {len(alphabet):,} | параметров {sum(p.numel() for p in model.parameters()):,}",
         flush=True,
     )
-    best_loss = float("inf")
-    for epoch in range(1, args.epochs + 1):
-        train_loss = run_epoch(model, train_loader, device, args.max_batches, optimizer)
-        val_loss = run_epoch(model, val_loader, device, args.max_batches)
+    with metrics_file:
         print(
-            f"Эпоха {epoch}/{args.epochs} | train loss {train_loss:.4f} | val loss {val_loss:.4f}",
-            flush=True,
+            "epoch\ttrain_loss\tval_loss\ttrain_perplexity\tval_perplexity\tepoch_seconds",
+            file=metrics_file, flush=True,
         )
-        if not math.isfinite(val_loss):
-            raise RuntimeError("Ошибка на проверочной выборке перестала быть конечной.")
-        if val_loss < best_loss:
-            save_checkpoint(args.checkpoint, model, tokenizer, epoch, val_loss)
-            best_loss = val_loss
-            print(f"Сохранено {args.checkpoint}", flush=True)
+        print(f"Метрики записываются в {metrics_path}", flush=True)
+        best_loss = float("inf")
+        for epoch in range(1, args.epochs + 1):
+            started_at = perf_counter()
+            train_loss = run_epoch(model, train_loader, device, args.max_batches, optimizer)
+            val_loss = run_epoch(model, val_loader, device, args.max_batches)
+            epoch_seconds = perf_counter() - started_at
+            print(
+                f"{epoch}\t{train_loss:.8g}\t{val_loss:.8g}\t"
+                f"{perplexity(train_loss):.8g}\t{perplexity(val_loss):.8g}\t{epoch_seconds:.3f}",
+                file=metrics_file, flush=True,
+            )
+            print(
+                f"Эпоха {epoch}/{args.epochs} | train loss {train_loss:.4f} | val loss {val_loss:.4f}",
+                flush=True,
+            )
+            if not math.isfinite(val_loss):
+                raise RuntimeError("Ошибка на проверочной выборке перестала быть конечной.")
+            if val_loss < best_loss:
+                save_checkpoint(args.checkpoint, model, tokenizer, epoch, val_loss)
+                best_loss = val_loss
+                print(f"Сохранено {args.checkpoint}", flush=True)
 
 
 if __name__ == "__main__":

@@ -58,7 +58,8 @@ def main() -> None:
     if args.seed is not None:
         torch.manual_seed(args.seed)
     tokenizer = CharacterTokenizer(checkpoint["alphabet"])
-    model = CharacterTransformer(ModelConfig(**checkpoint["config"]))
+    config = {"parameter_bits": 32, **checkpoint["config"]}
+    model = CharacterTransformer(ModelConfig(**config))
     model.load_state_dict(checkpoint["model"])
     model.to(device).eval()
     print(generate(model, tokenizer, args.prompt, args.max_chars, args.temperature, args.top_k))

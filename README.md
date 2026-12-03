@@ -111,6 +111,12 @@ Transformer складывает эмбеддинги символов и поз
 
 ## Как обучить
 
+Настройки модели для новых запусков задаются в `const.py`.
+
+- `MODEL_PARAMETER_BITS = 32` — бит на параметр. Доступны 16 (`bfloat16`), 32 (`float32`) и 64 (`float64`).
+- `MODEL_EMBEDDING_WIDTH = 128` — число элементов эмбеддинга одного символа. Значение должно делиться на число голов внимания (`--heads`).
+- `MODEL_LAYERS = 3` — число блоков Transformer.
+
 Создайте окружение с Python 3.10 или новее. Команды для Linux и macOS:
 
 ```bash
@@ -132,7 +138,7 @@ python -m pip install -r requirements.txt --index-url https://download.pytorch.o
 
 ```bash
 python train.py --data data/dataset-own.json --device cpu --epochs 1 \
-  --width 64 --layers 2 --context 64 --batch-size 16 --max-batches 20 \
+  --context 64 --batch-size 16 --max-batches 20 \
   --checkpoint checkpoints/smoke.pt
 ```
 
@@ -145,6 +151,8 @@ python train.py --data data/dataset-own.json --epochs 5
 По умолчанию скрипт выбирает CUDA при её доступности и CPU в остальных случаях. При нехватке памяти уменьшите `--batch-size` или `--context`. Параметр `--lr` управляет скоростью обучения и по умолчанию равен `0.0003`.
 
 После каждой эпохи скрипт печатает `train loss` и `val loss`. Когда `val loss` снижается, скрипт сохраняет веса, настройки и алфавит в `checkpoints/best.pt`. Каждый запуск `train.py` начинает обучение с новых весов и может перезаписать чекпоинт. Для сравнения экспериментов задавайте разные пути через `--checkpoint`.
+
+После каждой эпохи скрипт сразу записывает в текстовый журнал одну строку с номером эпохи, loss и perplexity на обеих выборках и общей длительностью обучения и валидации за эпоху в секундах. Столбцы разделены табуляцией. По умолчанию журнал сохраняется рядом с чекпоинтом, например в `checkpoints/best.metrics.txt`. Путь можно указать через `--metrics logs/run.txt`. При новом запуске журнал по выбранному пути создаётся заново.
 
 ## Как сгенерировать текст
 

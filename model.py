@@ -4,8 +4,11 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from const import MODEL_EMBEDDING_WIDTH, MODEL_LAYERS, MODEL_PARAMETER_BITS
+
 
 PAD, BOS, EOS, UNK = range(4)
+PARAMETER_DTYPES = {16: torch.bfloat16, 32: torch.float32, 64: torch.float64}
 
 
 class CharacterTokenizer:
@@ -28,10 +31,11 @@ class CharacterTokenizer:
 class ModelConfig:
     vocab_size: int
     context: int = 128
-    width: int = 128
+    width: int = MODEL_EMBEDDING_WIDTH
     heads: int = 4
-    layers: int = 3
+    layers: int = MODEL_LAYERS
     dropout: float = 0.1
+    parameter_bits: int = MODEL_PARAMETER_BITS
 
 
 class TransformerBlock(nn.Module):
@@ -67,12 +71,16 @@ class TransformerBlock(nn.Module):
 class CharacterTransformer(nn.Module):
     def __init__(self, config: ModelConfig):
         super().__init__()
+        dtype = PARAMETER_DTYPES.get(config.parameter_bits)
+        if dtype is None:
+            raise ValueError("Разрядность параметров модели должна быть 16, 32 или 64.")
         self.config = config
         self.characters = nn.Embedding(config.vocab_size, config.width, padding_idx=PAD)
         self.positions = nn.Embedding(config.context, config.width)
         self.blocks = nn.Sequential(*(TransformerBlock(config) for _ in range(config.layers)))
         self.norm = nn.LayerNorm(config.width)
         self.output = nn.Linear(config.width, config.vocab_size)
+        self.to(dtype=dtype)
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         positions = torch.arange(tokens.size(1), device=tokens.device)

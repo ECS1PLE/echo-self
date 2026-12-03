@@ -1,0 +1,590 @@
+[
+    {
+        "text": "слушай, я только сейчас увидел сообщение. ещё актуально?"
+    },
+    {
+        "text": "давай созвонимся минут через десять, я пока чай поставлю"
+    },
+    {
+        "text": "я уже вышел, но автобус почему-то решил постоять на каждой остановке"
+    },
+    {
+        "text": "скинь адрес текстом, а то с картинки я его не скопирую"
+    },
+    {
+        "text": "не спеши отвечать, просто оставлю это тут, пока не забыл"
+    },
+    {
+        "text": "у меня сегодня планы были красивые, а день пошёл по-своему"
+    },
+    {
+        "text": "если захочешь прогуляться, пиши. я после шести свободен"
+    },
+    {
+        "text": "ага, понял. тогда я сначала зайду домой, а потом к вам"
+    },
+    {
+        "text": "нет, я про вторую фотку, там где окно справа"
+    },
+    {
+        "text": "слушай, а мы в итоге на пятницу договорились или на субботу?"
+    },
+    {
+        "text": "я думал, что это уже отправил. оказалось, оно всё ещё в черновиках"
+    },
+    {
+        "text": "взял по дороге хлеб и йогурт. молоко ещё есть?"
+    },
+    {
+        "text": "спасибо, что напомнил, я бы точно вспомнил только завтра утром"
+    },
+    {
+        "text": "встретимся у выхода из метро, там под навесом можно подождать"
+    },
+    {
+        "text": "я не потерялся, просто свернул раньше и вышел к парковке"
+    },
+    {
+        "text": "если дверь опять не откроется, позвони мне, я спущусь"
+    },
+    {
+        "text": "сегодня прям хочется выключить будильник и никуда не торопиться"
+    },
+    {
+        "text": "да норм, я могу подождать. всё равно здесь тепло"
+    },
+    {
+        "text": "поставь ноут на зарядку, я потом его заберу со стола"
+    },
+    {
+        "text": "ахах, теперь понятно, почему сообщение выглядело таким серьёзным"
+    },
+    {
+        "text": "мне кажется, прогулка была бы хорошей идеей, если дождь стихнет"
+    },
+    {
+        "text": "прикинь, я весь день искал ключи, а они лежали в кармане куртки"
+    },
+    {
+        "text": "видел, да. хотел ответить подробнее и в итоге не ответил вообще"
+    },
+    {
+        "text": "сделаем так: ты возьми билеты, а я завтра разберусь с дорогой"
+    },
+    {
+        "text": "я за! только давай без очень раннего утра, пожалуйста"
+    },
+    {
+        "text": "вчера там было тихо, мы даже спокойно поговорили"
+    },
+    {
+        "text": "уже дома. если что, телефон рядом"
+    },
+    {
+        "text": "ладно, буду на месте к половине. если задержусь, напишу"
+    },
+    {
+        "text": "договорились. я отмечу это в календаре, чтобы снова не перепутать"
+    },
+    {
+        "text": "ну всё, официально объявляю остаток вечера временем для сериала"
+    },
+    {
+        "text": "пока ехал, придумал три ответа. вышел из вагона и забыл все три"
+    },
+    {
+        "text": "точно, в прошлый раз мы это обсуждали совсем в другом чате"
+    },
+    {
+        "text": "у меня связь пропала в лифте, повтори последние пару слов"
+    },
+    {
+        "text": "я так понял, это надо сделать сегодня до обеда?"
+    },
+    {
+        "text": "не удаляй пока папку, там остался один файл, который мне нужен"
+    },
+    {
+        "text": "если найдёшь нормальную инструкцию, кинь. я пока попробую сам"
+    },
+    {
+        "text": "ай, там всего одна галочка была. я уже полчаса смотрел на другой экран"
+    },
+    {
+        "text": "короче, нашёл причину. проверял я вообще не тот файл"
+    },
+    {
+        "text": "ок, буду с ноутом. там лучше показать, чем долго объяснять"
+    },
+    {
+        "text": "смотри, список можно собрать один раз и дальше просто переиспользовать"
+    },
+    {
+        "text": "подожди, у нас путь берётся из настроек или из аргумента команды?"
+    },
+    {
+        "text": "я поменял только порядок, сами значения остались те же"
+    },
+    {
+        "text": "а можешь скинуть полный вывод? по последней строке не очень понятно, где упало"
+    },
+    {
+        "text": "у меня это повторяется, когда задаю пустой список и запускаю второй раз"
+    },
+    {
+        "text": "кажется, тут дело в пробеле в конце строки. глазами его вообще не видно"
+    },
+    {
+        "text": "на чистом запуске всё ок, попробую теперь на старых данных"
+    },
+    {
+        "text": "проверил на трёх примерах: один короткий, один длинный и один с переносами"
+    },
+    {
+        "text": "давай сохраним исходник, пока сравниваем результаты"
+    },
+    {
+        "text": "о, теперь совпало. я в одном месте считал индекс с единицы"
+    },
+    {
+        "text": "чуть позже загляну в лог, сейчас там ещё идёт обработка"
+    },
+    {
+        "text": "сначала я бы посмотрел, сколько записей осталось после фильтра"
+    },
+    {
+        "text": "мы можем вывести пару строк результата и сразу увидеть формат"
+    },
+    {
+        "text": "попробуй задать seed, тогда сравним два запуска с одним разбиением"
+    },
+    {
+        "text": "график стал ровнее после того, как я усреднил значения за эпоху"
+    },
+    {
+        "text": "если ошибка на отложенной выборке растёт, ещё одна эпоха может ничего не исправить"
+    },
+    {
+        "text": "запишу путь к файлу в конфиг, а то я каждый раз его перевбиваю"
+    },
+    {
+        "text": "я оставил пустую строку между примерами, так заметнее границы"
+    },
+    {
+        "text": "разбил длинную функцию на чтение и обработку, теперь проще проверить каждую часть"
+    },
+    {
+        "text": "стоп, а число строк в заголовок входит? тогда у нас смещение на один"
+    },
+    {
+        "text": "готово. ещё раз запущу с маленьким набором, чтобы убедиться"
+    },
+    {
+        "text": "Утром двор был совсем пустой. На скамейке лежали мокрые листья, а из соседнего подъезда тянуло запахом кофе."
+    },
+    {
+        "text": "Из окна видно только крыши и полоску неба. Вечером эта полоска становится розовой ровно на несколько минут."
+    },
+    {
+        "text": "В ящике нашлись две батарейки, клубок ниток и открытка с прошлогодней датой. За батарейками я туда и полез."
+    },
+    {
+        "text": "У чайника тихо щёлкнула кнопка. Я закрыл ноутбук и наконец заметил, что в комнате уже темно."
+    },
+    {
+        "text": "В маленькой кофейне у станции всегда шумит кофемолка, зато у окна есть место, где можно спокойно почитать."
+    },
+    {
+        "text": "На остановке стояли четверо. Когда начался дождь, все молча шагнули под крышу и снова уставились на дорогу."
+    },
+    {
+        "text": "Днём прохладно, а на солнечной стороне улицы всё ещё тепло. Куртку сегодня лучше взять с собой."
+    },
+    {
+        "text": "Перед поездкой проверьте заряд телефона, скачайте карту и сохраните номер брони в заметках."
+    },
+    {
+        "text": "После прогулки я выложил из карманов на стол монеты, смятый билет и две сосновые шишки."
+    },
+    {
+        "text": "Пока тесто подходит, можно нарезать яблоки и включить духовку. Корица пригодится, когда яблоки уже будут в форме."
+    },
+    {
+        "text": "Если пересадить растение сразу в слишком большой горшок, влажность земли будет труднее контролировать."
+    },
+    {
+        "text": "Сначала запиши вопросы, которые хочешь обсудить. После встречи отметь, где удалось договориться и что ещё нужно уточнить."
+    },
+    {
+        "text": "Я оставил на столе записку и два яблока. Ключи лежат на обычном месте."
+    },
+    {
+        "text": "В библиотеке обновили расписание. Теперь по пятницам читальный зал закрывается на час раньше, чем в остальные будни."
+    },
+    {
+        "text": "Удобно разделить вещи по сумкам заранее: документы и зарядку держать под рукой, а всё остальное убрать на дно."
+    },
+    {
+        "text": "Когда набросок готов, прочитай его вслух. Там, где приходится набирать воздух посреди предложения, можно поставить точку."
+    },
+    {
+        "text": "Утренний поезд пришёл вовремя, но мы успели взять кофе только благодаря тому, что в очереди перед нами был один человек."
+    },
+    {
+        "text": "Пройдите до конца коридора и поверните налево. На двери есть табличка с номером кабинета."
+    },
+    {
+        "text": "Я перенёс черновик в отдельную папку, чтобы случайно не перепутать его с готовым текстом."
+    },
+    {
+        "text": "Если в течение дня ничего не успеваешь, попробуй выбрать одно дело, которое действительно нужно закончить сегодня."
+    },
+    {
+        "text": "Вечером я выставил на подоконник кружку с мятой. Пока мы говорили, в соседних окнах один за другим включались лампы."
+    },
+    {
+        "text": "Эта полка немного наклонена. Если поставить кружку у края, ручка оказывается почти над столом."
+    },
+    {
+        "text": "В магазине за углом появились первые яблоки нового урожая. Они ещё довольно кислые, но для пирога самое то."
+    },
+    {
+        "text": "Пока идёт дождь, можно разобрать фотографии. Хорошие кадры лучше сразу отметить, иначе потом их придётся искать заново."
+    },
+    {
+        "text": "Список на завтра короткий: вернуть книгу, купить лампочку и уточнить время встречи."
+    },
+    {
+        "text": "Сегодня я проехал свою остановку. Зато увидел, что на следующей улице открыли пекарню."
+    },
+    {
+        "text": "Вчера никто не помнил, куда убрали коробку. Утром выяснилось, что на ней всё это время стоял чайник."
+    },
+    {
+        "text": "Запомнилась не сама дорога, а короткая пауза, когда мы остановились на мосту и слушали воду."
+    },
+    {
+        "text": "Из зала уже унесли стулья, но на стене ещё висели бумажные гирлянды."
+    },
+    {
+        "text": "Мы договорились каждый принести по одному блюду. В итоге у нас было три салата и совершенно случайный торт."
+    },
+    {
+        "text": "Можно сделать два наброска и посмотреть на них утром. После перерыва проще заметить, где текст перегружен деталями."
+    },
+    {
+        "text": "Я переставил лампу ближе к стене, и свет отразился от неё так мягко, что верхний свет больше не понадобился."
+    },
+    {
+        "text": "The train was early, so we had enough time to walk around the old station before leaving."
+    },
+    {
+        "text": "I moved the meeting to Wednesday. The notes are in the same folder as the agenda."
+    },
+    {
+        "text": "Could you send me the full error message? I want to see which line triggered it."
+    },
+    {
+        "text": "I saved a copy of the input before running the script again."
+    },
+    {
+        "text": "The first version works with short files. I will check a larger sample this afternoon."
+    },
+    {
+        "text": "The room is available after lunch. Let's meet by the entrance at two."
+    },
+    {
+        "text": "Thanks for the heads-up. I would have gone to the wrong building."
+    },
+    {
+        "text": "I left the keys in the small bowl by the door."
+    },
+    {
+        "text": "The weekend forecast looks clearer than yesterday. Bring a sweater if we stay out late."
+    },
+    {
+        "text": "Please add a short note explaining how the totals were calculated."
+    },
+    {
+        "text": "I grouped the examples by topic so we can review one section at a time."
+    },
+    {
+        "text": "The garden is quiet now, except for a little water running down the drainpipe."
+    },
+    {
+        "text": "This number is an estimate based on a sample of the records."
+    },
+    {
+        "text": "The new configuration uses the same input format and reads the settings at startup."
+    },
+    {
+        "text": "If you see an empty result, check the date range first."
+    },
+    {
+        "text": "text = \"  пример строки  \"\nclean_text = text.strip()\nprint(clean_text)"
+    },
+    {
+        "text": "values = [2, 4, 6, 8]\naverage = sum(values) / len(values)\nprint(f\"Среднее: {average:.2f}\")"
+    },
+    {
+        "text": "from collections import Counter\n\nwords = \"путь файл путь папка\".split()\nprint(Counter(words).most_common(2))"
+    },
+    {
+        "text": "from pathlib import Path\n\nfolder = Path(\"notes\")\nfor path in sorted(folder.glob(\"*.txt\")):\n    print(path.name)"
+    },
+    {
+        "text": "def clamp(value, lower, upper):\n    return min(max(value, lower), upper)"
+    },
+    {
+        "text": "names = [\"Маша\", \"Илья\", \"Маша\"]\nunique_names = list(dict.fromkeys(names))"
+    },
+    {
+        "text": "with open(\"notes.txt\", encoding=\"utf-8\") as file:\n    lines = [line.rstrip(\"\\n\") for line in file]\nprint(len(lines))"
+    },
+    {
+        "text": "import json\n\npayload = {\"name\": \"sample\", \"enabled\": True}\ntext = json.dumps(payload, ensure_ascii=False)"
+    },
+    {
+        "text": "scores = {\"Анна\": 8, \"Борис\": 5, \"Вера\": 9}\nranking = sorted(scores.items(), key=lambda item: item[1], reverse=True)"
+    },
+    {
+        "text": "def split_title(line):\n    key, separator, value = line.partition(\":\")\n    if not separator:\n        return line.strip(), \"\"\n    return key.strip(), value.strip()"
+    },
+    {
+        "text": "items = [\"чай\", \"книга\", \"зонт\"]\nfor index, item in enumerate(items, start=1):\n    print(f\"{index}. {item}\")"
+    },
+    {
+        "text": "from datetime import date, timedelta\n\ntoday = date.today()\ntomorrow = today + timedelta(days=1)"
+    },
+    {
+        "text": "coordinates = [(0, 3), (2, 9), (4, 1)]\nxs, ys = zip(*coordinates)\nprint(max(ys))"
+    },
+    {
+        "text": "import statistics\n\ndurations = [1.2, 1.4, 2.8, 1.3, 5.1]\nprint(statistics.median(durations))"
+    },
+    {
+        "text": "def batches(items, size):\n    for start in range(0, len(items), size):\n        yield items[start:start + size]"
+    },
+    {
+        "text": "def formatted_price(amount):\n    return f\"{amount:,.2f}\".replace(\",\", \" \")"
+    },
+    {
+        "text": "labels = (\"окно\", \"дверь\", \"полка\")\ncounts = (3, 2, 5)\ninventory = dict(zip(labels, counts))"
+    },
+    {
+        "text": "settings = {\"context\": 128, \"batch_size\": 16}\nbatch_size = settings.get(\"batch_size\", 32)"
+    },
+    {
+        "text": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Book:\n    title: str\n    pages: int"
+    },
+    {
+        "text": "def nonempty_lines(text):\n    return [line for line in text.splitlines() if line.strip()]"
+    },
+    {
+        "text": "temperatures = [7, 9, 12, 14]\nabove_ten = [value for value in temperatures if value > 10]"
+    },
+    {
+        "text": "def error_rate(errors, total):\n    return errors / total if total else 0.0"
+    },
+    {
+        "text": "title = \"  Список покупок\\t\"\nprint(repr(title.strip()))"
+    },
+    {
+        "text": "def greet(name: str) -> str:\n    return f\"Привет, {name}!\""
+    },
+    {
+        "text": "import csv\n\nwith open(\"scores.csv\", newline=\"\", encoding=\"utf-8\") as file:\n    rows = list(csv.DictReader(file))"
+    },
+    {
+        "text": "record = {\"item\": \"чай\", \"price\": 120, \"quantity\": 3}\ntotal = record[\"price\"] * record[\"quantity\"]"
+    },
+    {
+        "text": "from math import hypot\n\ndistance = hypot(3, 4)\nassert distance == 5"
+    },
+    {
+        "text": "def mean_or_none(values: list[float]) -> float | None:\n    if values:\n        return sum(values) / len(values)\n    return None"
+    },
+    {
+        "text": "const tags = [\"дом\", \"планы\", \"дом\"];\nconst uniqueTags = [...new Set(tags)];\nconsole.log(uniqueTags.join(\", \"));"
+    },
+    {
+        "text": "const tasks = [\n  { title: \"Купить лампу\", done: false },\n  { title: \"Вернуть книгу\", done: true },\n];\nconst pending = tasks.filter(task => !task.done);"
+    },
+    {
+        "text": "const parts = [\"notes\", \"2026\", \"draft.txt\"];\nconsole.log(parts.join(\"/\"));"
+    },
+    {
+        "text": "function formatMinutes(total) {\n  const hours = Math.floor(total / 60);\n  const minutes = total % 60;\n  return `${hours}:${String(minutes).padStart(2, \"0\")}`;\n}"
+    },
+    {
+        "text": "const scores = [8, 5, 9];\nconst total = scores.reduce((sum, score) => sum + score, 0);"
+    },
+    {
+        "text": "const params = new URLSearchParams({ page: \"2\", sort: \"name\" });\nconsole.log(params.toString());"
+    },
+    {
+        "text": "const city = { name: \"Казань\", population: 1300000 };\nconst { name, population } = city;"
+    },
+    {
+        "text": "const greeting = name => `Привет, ${name}!`;\nconsole.log(greeting(\"Лена\"));"
+    },
+    {
+        "text": "type Point = { x: number; y: number };\n\nfunction midpoint(a: Point, b: Point): Point {\n  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };\n}"
+    },
+    {
+        "text": "interface Task {\n  title: string;\n  dueDate?: string;\n}\n\nconst task: Task = { title: \"Полить цветы\" };"
+    },
+    {
+        "text": "SELECT category, COUNT(*) AS item_count\nFROM notes\nGROUP BY category\nORDER BY item_count DESC;"
+    },
+    {
+        "text": "SELECT title, created_at\nFROM articles\nWHERE published = TRUE\nORDER BY created_at DESC\nLIMIT 5;"
+    },
+    {
+        "text": "SELECT authors.name, COUNT(books.id) AS book_count\nFROM authors\nLEFT JOIN books ON books.author_id = authors.id\nGROUP BY authors.id, authors.name;"
+    },
+    {
+        "text": "SELECT day, SUM(amount) AS total\nFROM expenses\nGROUP BY day\nHAVING SUM(amount) > 1000;"
+    },
+    {
+        "text": "SELECT title\nFROM tasks\nWHERE completed_at IS NULL\nORDER BY priority DESC, title;"
+    },
+    {
+        "text": "find notes -maxdepth 1 -type f -name '*.txt' -print"
+    },
+    {
+        "text": "for file in notes/*.txt; do\n  [ -f \"$file\" ] || continue\n  wc -l < \"$file\"\ndone"
+    },
+    {
+        "text": "printf '%s\\n' \"чай\" \"хлеб\" \"яблоки\" | sort"
+    },
+    {
+        "text": "rg -n 'встреча|созвон' notes/"
+    },
+    {
+        "text": "python -m json.tool data/sample.json"
+    },
+    {
+        "text": "<section aria-labelledby=\"schedule\">\n  <h2 id=\"schedule\">Расписание</h2>\n  <p>Встречаемся в четверг после обеда.</p>\n</section>"
+    },
+    {
+        "text": "<label for=\"title\">Название</label>\n<input id=\"title\" name=\"title\" type=\"text\" required>"
+    },
+    {
+        "text": "<details>\n  <summary>Как добраться</summary>\n  <p>Вход со стороны сквера.</p>\n</details>"
+    },
+    {
+        "text": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));\n  gap: 1rem;\n}"
+    },
+    {
+        "text": ".notice {\n  padding: 1rem;\n  border-inline-start: 4px solid #47705a;\n  background: #edf4ef;\n}"
+    },
+    {
+        "text": "@media (max-width: 40rem) {\n  .toolbar {\n    flex-direction: column;\n    align-items: stretch;\n  }\n}"
+    },
+    {
+        "text": "{\n  \"title\": \"План на выходные\",\n  \"tasks\": [\"рынок\", \"прогулка\", \"кино\"],\n  \"confirmed\": false\n}"
+    },
+    {
+        "text": "project: garden-notes\nlanguage: ru\noptions:\n  sort: date\n  show_archived: false"
+    },
+    {
+        "text": "[training]\nepochs = 5\nlearning_rate = 0.0003\ncontext = 128"
+    },
+    {
+        "text": "func sum(values []int) int {\n    total := 0\n    for _, value := range values {\n        total += value\n    }\n    return total\n}"
+    },
+    {
+        "text": "fn longest<'a>(left: &'a str, right: &'a str) -> &'a str {\n    if left.len() >= right.len() { left } else { right }\n}"
+    },
+    {
+        "text": "double area(double width, double height) {\n    return width * height;\n}"
+    },
+    {
+        "text": "public record Point(int x, int y) {}"
+    },
+    {
+        "text": "val names = listOf(\"Оля\", \"Анна\", \"Саша\")\nval sorted = names.sorted()\nprintln(sorted.joinToString(\", \"))"
+    },
+    {
+        "text": "let measurements = [1.4, 1.1, 1.8]\nlet average = measurements.reduce(0, +) / Double(measurements.count)"
+    },
+    {
+        "text": "SELECT project_id, MIN(started_at) AS first_run\nFROM runs\nGROUP BY project_id;"
+    },
+    {
+        "text": "def read_config(path):\n    with open(path, encoding=\"utf-8\") as file:\n        return json.load(file)"
+    },
+    {
+        "text": "const message = document.querySelector(\"#status\");\nif (message) {\n  message.textContent = \"Сохранено\";\n}"
+    },
+    {
+        "text": "header {\n  position: sticky;\n  inset-block-start: 0;\n  background: white;\n}"
+    },
+    {
+        "text": "int[] values = {2, 7, 1};\nint maximum = java.util.Arrays.stream(values).max().orElse(0);"
+    },
+    {
+        "text": "from itertools import pairwise\n\nsteps = [2, 5, 9, 10]\ndifferences = [right - left for left, right in pairwise(steps)]"
+    },
+    {
+        "text": "я для начала вывел длину строки и её repr, там сразу показался таб в конце"
+    },
+    {
+        "text": "похоже, я перепутал папку с исходниками и папку с результатами. сейчас сверю пути"
+    },
+    {
+        "text": "ок, если колонка необязательная, добавим значение по умолчанию"
+    },
+    {
+        "text": "на моей машине запрос возвращает три строки. уточни, какие даты ты выбрал"
+    },
+    {
+        "text": "там скобка после условия пропущена, редактор подсвечивает следующую строку"
+    },
+    {
+        "text": "поставил лимит на чтение примеров, теперь короткий прогон укладывается в минуту"
+    },
+    {
+        "text": "посмотри ещё на названия ключей в JSON. одно начинается с большой буквы"
+    },
+    {
+        "text": "если сохранить файл в UTF-8, русский текст в терминале отображается нормально"
+    },
+    {
+        "text": "модель увидела много коротких фраз, но на длинных продолжениях пока повторяется"
+    },
+    {
+        "text": "записал отдельно число параметров и время эпохи, чтобы сравнить глубину в одинаковых условиях"
+    },
+    {
+        "text": "эта строка должна быть `print(len(items))`. сейчас оно выводит сам список"
+    },
+    {
+        "text": "после сохранения попробуй открыть файл снова и проверить, что текст читается"
+    },
+    {
+        "text": "покажи один вход и ожидаемый выход, тогда проще сразу увидеть, как это должно работать"
+    },
+    {
+        "text": "ага, сортировать надо по дате, а одинаковые даты уже по названию"
+    },
+    {
+        "text": "я бы оставил короткие сообщения рядом с длинными, у них разный ритм"
+    },
+    {
+        "text": "сравнил две версии на одном разбиении, у первой потеря чуть ниже"
+    },
+    {
+        "text": "попробовал уменьшить размер батча. память освободилась, эпоха стала дольше"
+    },
+    {
+        "text": "скрипт закончился, в последней строчке отчёта есть путь к файлу"
+    },
+    {
+        "text": "в каждой строке теперь один объект. если нужно добавить новый пример, можно дописать его снизу"
+    },
+    {
+        "text": "раз уж данные готовы, давай сперва проверим один запуск целиком на маленькой выборке"
+    }
+]

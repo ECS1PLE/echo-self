@@ -2,7 +2,7 @@ import argparse
 import json
 import math
 import random
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from itertools import islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -136,7 +136,14 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--context", type=int, default=128)
     parser.add_argument("--heads", type=int, default=4)
+    parser.add_argument("--layers", type=int, default=ModelConfig.layers, help="Стартовое число блоков.")
+    parser.add_argument("--min-layers", type=int, help="Минимум блоков (по умолчанию стартовое число минус два, от 1).")
+    parser.add_argument("--max-layers", type=int, help="Максимум блоков (по умолчанию стартовое число плюс два).")
+    parser.add_argument("--fixed-architecture", action="store_true", help="Отключить изменение числа блоков.")
     parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--patience", type=int, default=2, help="Число эпох без заметного снижения val loss.")
+    parser.add_argument("--min-delta", type=float, default=1e-3, help="Что считать заметным снижением val loss.")
+    parser.add_argument("--trial-epochs", type=int, default=2, help="Бюджет эпох на пробу другой глубины.")
     parser.add_argument("--val-fraction", type=float, default=0.1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-batches", type=int, help="Лимит батчей на каждую выборку за эпоху.")
@@ -144,6 +151,14 @@ def main() -> None:
 
     if min(args.epochs, args.batch_size, args.context, args.heads) < 1:
         parser.error("Число эпох, размер батча, контекст и число голов должны быть положительными.")
+    min_layers = max(1, args.layers - 2) if args.min_layers is None else args.min_layers
+    max_layers = args.layers + 2 if args.max_layers is None else args.max_layers
+    if not 1 <= min_layers <= args.layers <= max_layers:
+        parser.error("Нужно 1 <= --min-layers <= --layers <= --max-layers.")
+    if args.patience < 1 or args.trial_epochs < 1:
+        parser.error("--patience и --trial-epochs должны быть положительными.")
+    if not math.isfinite(args.min_delta) or args.min_delta < 0:
+        parser.error("--min-delta должен быть конечным и неотрицательным.")
     if not math.isfinite(args.lr) or args.lr <= 0 or not 0 < args.val_fraction < 1:
         parser.error("--lr должен быть положительным, --val-fraction должна быть между 0 и 1.")
     if args.max_batches is not None and args.max_batches < 1:
@@ -172,9 +187,11 @@ def main() -> None:
     val_messages, train_messages = messages[:val_count], messages[val_count:]
     alphabet = "".join(sorted({char for message in train_messages for char in message}))
     tokenizer = CharacterTokenizer(alphabet)
-    config = ModelConfig(vocab_size=tokenizer.vocab_size, context=args.context, heads=args.heads)
-    if min(config.width, config.layers) < 1:
-        parser.error("MODEL_EMBEDDING_WIDTH и MODEL_LAYERS в const.py должны быть положительными.")
+    config = ModelConfig(
+        vocab_size=tokenizer.vocab_size, context=args.context, heads=args.heads, layers=args.layers,
+    )
+    if config.width < 1:
+        parser.error("MODEL_EMBEDDING_WIDTH в const.py должна быть положительной.")
     if config.width % config.heads:
         parser.error("MODEL_EMBEDDING_WIDTH в const.py должна делиться на --heads.")
     try:
@@ -189,7 +206,9 @@ def main() -> None:
         MessageWindows(val_messages, tokenizer, args.context),
         batch_size=args.batch_size, collate_fn=collate_windows,
     )
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    learning_rate = args.lr
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+    adaptive_depth = not args.fixed_architecture and min_layers < max_layers
     try:
         metrics_path.parent.mkdir(parents=True, exist_ok=True)
         metrics_file = metrics_path.open("w", encoding="utf-8")
@@ -203,23 +222,36 @@ def main() -> None:
     )
     with metrics_file:
         print(
-            "epoch\ttrain_loss\tval_loss\ttrain_perplexity\tval_perplexity\tepoch_seconds",
+            "epoch\ttrain_loss\tval_loss\ttrain_perplexity\tval_perplexity\tepoch_seconds"
+            "\tlayers\tparameters\tlr\tphase",
             file=metrics_file, flush=True,
         )
         print(f"Метрики записываются в {metrics_path}", flush=True)
         best_loss = float("inf")
+        best_config = config
+        best_weights: dict[str, torch.Tensor] = {}
+        plateau_loss = float("inf")
+        stale_epochs = 0
+        trial_end = 0
+        tried_depths: set[tuple[int, int]] = set()
         for epoch in range(1, args.epochs + 1):
+            in_trial = epoch <= trial_end
             started_at = perf_counter()
             train_loss = run_epoch(model, train_loader, device, args.max_batches, optimizer)
             val_loss = run_epoch(model, val_loader, device, args.max_batches)
             epoch_seconds = perf_counter() - started_at
+            parameter_count = sum(parameter.numel() for parameter in model.parameters())
+            layers = model.config.layers
+            phase = "trial" if in_trial else "train"
             print(
                 f"{epoch}\t{train_loss:.8g}\t{val_loss:.8g}\t"
-                f"{perplexity(train_loss):.8g}\t{perplexity(val_loss):.8g}\t{epoch_seconds:.3f}",
+                f"{perplexity(train_loss):.8g}\t{perplexity(val_loss):.8g}\t{epoch_seconds:.3f}"
+                f"\t{layers}\t{parameter_count}\t{learning_rate:.8g}\t{phase}",
                 file=metrics_file, flush=True,
             )
             print(
-                f"Эпоха {epoch}/{args.epochs} | train loss {train_loss:.4f} | val loss {val_loss:.4f}",
+                f"Эпоха {epoch}/{args.epochs} | блоков {layers} | параметров {parameter_count:,} | "
+                f"lr {learning_rate:.3g} | train loss {train_loss:.4f} | val loss {val_loss:.4f}",
                 flush=True,
             )
             if not math.isfinite(val_loss):
@@ -227,7 +259,60 @@ def main() -> None:
             if val_loss < best_loss:
                 save_checkpoint(args.checkpoint, model, tokenizer, epoch, val_loss)
                 best_loss = val_loss
+                best_config = model.config
+                if adaptive_depth:
+                    best_weights = {name: tensor.to("cpu", copy=True) for name, tensor in model.state_dict().items()}
                 print(f"Сохранено {args.checkpoint}", flush=True)
+
+            if in_trial:
+                if epoch == trial_end:
+                    if model.config == best_config:
+                        print(f"Проба принята, блоков {layers}", flush=True)
+                    else:
+                        print(f"Проба отклонена, возвращаемся к {best_config.layers} блокам", flush=True)
+                        if epoch < args.epochs:
+                            del model, optimizer
+                            model = CharacterTransformer(best_config)
+                            model.load_state_dict(best_weights)
+                            model.to(device)
+                            optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+                    plateau_loss = best_loss
+                    stale_epochs = 0
+                continue
+
+            if val_loss < plateau_loss - args.min_delta:
+                plateau_loss = val_loss
+                stale_epochs = 0
+                continue
+            stale_epochs += 1
+            if stale_epochs < args.patience or epoch == args.epochs:
+                continue
+
+            stale_epochs = 0
+            learning_rate = max(args.lr * 0.01, learning_rate * 0.5)
+            for group in optimizer.param_groups:
+                group["lr"] = learning_rate
+            print(f"Плато на валидации, скорость обучения {learning_rate:.3g}", flush=True)
+
+            if not adaptive_depth or args.epochs - epoch < args.trial_epochs:
+                continue
+            base_layers = best_config.layers
+            for candidate_layers in (base_layers - 1, base_layers + 1):
+                if not min_layers <= candidate_layers <= max_layers:
+                    continue
+                if (base_layers, candidate_layers) in tried_depths:
+                    continue
+                tried_depths.add((base_layers, candidate_layers))
+                del model, optimizer
+                model = CharacterTransformer(replace(best_config, layers=candidate_layers))
+                model.inherit_weights(best_weights, base_layers)
+                model.to(device)
+                optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+                trial_end = epoch + args.trial_epochs
+                print(f"Пробуем {candidate_layers} блоков до эпохи {trial_end}", flush=True)
+                break
+
+        print(f"Лучший результат | val loss {best_loss:.4f} | блоков {best_config.layers}", flush=True)
 
 
 if __name__ == "__main__":

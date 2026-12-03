@@ -87,6 +87,18 @@ class CharacterTransformer(nn.Module):
         hidden = self.characters(tokens) + self.positions(positions)
         return self.output(self.norm(self.blocks(hidden)))
 
+    @torch.no_grad()
+    def inherit_weights(self, weights: dict[str, torch.Tensor], source_layers: int) -> None:
+        for block in self.blocks[source_layers:]:
+            for projection in (block.attention_out, block.feed_forward[3]):
+                nn.init.zeros_(projection.weight)
+                nn.init.zeros_(projection.bias)
+
+        shared_weights = {
+            name: weights.get(name, tensor) for name, tensor in self.state_dict().items()
+        }
+        self.load_state_dict(shared_weights)
+
 
 def resolve_device(requested: str) -> torch.device:
     if requested == "auto":
